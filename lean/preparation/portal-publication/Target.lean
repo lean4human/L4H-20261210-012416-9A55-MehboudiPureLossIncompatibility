@@ -3,8 +3,8 @@ import Mathlib
 open scoped BigOperators InnerProductSpace ENNReal NNReal ComplexOrder
 open Filter Topology
 
-abbrev SingleModePureLoss.H := lp (fun _ : ℕ => ℂ) 2
-abbrev SingleModePureLoss.K := lp (fun _ : ℕ => SingleModePureLoss.H) 2
+noncomputable abbrev SingleModePureLoss.H := lp (fun _ : ℕ => ℂ) 2
+noncomputable abbrev SingleModePureLoss.K := lp (fun _ : ℕ => SingleModePureLoss.H) 2
 abbrev SingleModePureLoss.Op := SingleModePureLoss.H →L[ℂ] SingleModePureLoss.H
 
 noncomputable def SingleModePureLoss.fock (n : ℕ) : SingleModePureLoss.H :=

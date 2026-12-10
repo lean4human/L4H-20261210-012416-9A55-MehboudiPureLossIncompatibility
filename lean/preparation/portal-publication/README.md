@@ -39,7 +39,7 @@ Location: arXiv:2411.05920v3, printed and PDF p. 3, Result 3, the preceding exis
 
 The authors propose equally spaced displaced on-off photodetection and report numerical support for finite ranges. Result 3 explicitly names 2 ≤ n ≤ 13. TrureTuring proves the existence claim for every n ≥ 1 using the proposed family with a radius chosen for each n. The proof is D5.S3.Quantum.Measurement.PureLossIncompatibility.result at 127a4c4469f9961df7d842b65d95551a569210a7.
 
-Previous manuscript commit: `2236cb0152d9f5fdbd050db189399af79afe8e32`
+Previous manuscript commit: `83cfff051153623ed6e4055ba78ad0b156f819d9`
 
 ## 中文题面
 
