@@ -33,11 +33,11 @@
         "locator": "arXiv:2411.05920v3, printed and PDF p. 3, Result 3, the preceding existence question, and Eq. (4) for the proposed measurements. Eq. (1) on p. 1 gives the parent condition. Eq. (2) and Result 2 on p. 2 specify the channel and its dual.",
         "path": "README.md",
         "prior_credit": "The authors propose equally spaced displaced on-off photodetection and report numerical support for finite ranges. Result 3 explicitly names 2 ≤ n ≤ 13. TrureTuring proves the existence claim for every n ≥ 1 using the proposed family with a radius chosen for each n. The proof is D5.S3.Quantum.Measurement.PureLossIncompatibility.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
-        "revision": "83cfff051153623ed6e4055ba78ad0b156f819d9",
-        "sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a"
+        "revision": "41d809838a62e07ef154f871733a238cad2fe301",
+        "sha256": "456570c896e264bba7157be1f4c8c45706857efe2cf96d6f636838068792fd99"
       },
       "state": "preparing",
-      "target_digest": "6c0f88e01612a0f3e11599e54f6f48bca23d2ec234ba783fb2cd964e2192aba8"
+      "target_digest": "1941d58728a089bc751f3481f81813c2a7fa942548f329c302000d822a3a7e2d"
     }
   }
 }
