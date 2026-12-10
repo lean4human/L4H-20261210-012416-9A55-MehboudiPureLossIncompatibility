@@ -24,6 +24,30 @@
           "value": "在透射率 $1/n$ 下，论文结果 2 说明任意 $n$ 个测量都变得相容。结果 3 猜想对每个 $n\\ge 1$ 都有 $n+1$ 个二元测量保持不相容，并报告了 $2\\le n\\le 13$ 的数值证据。固定的 TrureTuring 证明证实了该猜想，从而确定这一透射率下所需的最少测量数。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantified endpoint n = 1 sets τ = 1 with two settings. All higher n have 0 < τ < 1, while the positive-integer guard determines the domain.",
+        "correspondence": {
+          "conclusion": "For each n there are normalized binary measurements whose dual images at transmissivity 1/n exist and admit no parent with the prescribed marginals.",
+          "correspondence": "Lean uses lp, Fin (n + 1), Fin 2, the Fock-basis diagonal HasSum test, and sums over all outcome assignments and exact component fibers.",
+          "definitions": "Page 1 Eq. (1) defines the exact parent margins. Page 2 gives the vacuum beam-splitter dilation, Eq. (2) fixes attenuation, and Result 2 gives the dual trace identity.",
+          "hypotheses": "The number n is a positive integer. The n+1 input binary POVMs have bounded positive effects with unit total on the full single-mode Fock space.",
+          "reviewer": "site-review-Qk0mMgrEvWPoNltnanwkcCR0LgU1kBF7xl1i3MvHjOQ",
+          "scope": "The target records the existence claim at the stated transmissivity, including the lossless endpoint. Equation (4) supplies a sufficient witness family and the radius may depend on n.",
+          "source_statement": "The question immediately before Result 3 on page 3 of arXiv:2411.05920v3 fixes n+1 settings and transmissivity 1/n, with Eq. (4) giving the proposed binary measurements. Result 3 and the Conclusions explicitly report numerical support for 2 ≤ n ≤ 13 and conjecture the general case."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own beam-splitter action, reduced state, trace identity and parent. The proof candidate uses the fixed TrureTuring result and beam-splitter number-state theorem.",
+        "domains": "The retained and environmental modes are complex Fock spaces. Each measurement and each parent have finite outcome sets with bounded effects acting on the retained mode.",
+        "evidence": {
+          "audit_sha256": "707549d9c4c35d54e489032e9ae3b856a8bcababb5700e5e8c4662562d6b73d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da1bc0dc0175881ab69204b92d52633e0df501fdff97c7728026d88c301e1bd0"
+        },
+        "nonvacuity": "Existence of at least one dual-image family and the incompatibility condition on every such family are explicit. The fixed upstream theorem supplies both obligations.",
+        "preparer": "site-publication-83cfff051153623ed6e4055ba78ad0b156f819d9",
+        "reviewer": "site-review-Qk0mMgrEvWPoNltnanwkcCR0LgU1kBF7xl1i3MvHjOQ",
+        "source_sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a",
+        "target_digest": "6c0f88e01612a0f3e11599e54f6f48bca23d2ec234ba783fb2cd964e2192aba8"
+      },
       "source": {
         "authors": [
           "Mohammad Mehboudi",
@@ -36,7 +60,7 @@
         "revision": "83cfff051153623ed6e4055ba78ad0b156f819d9",
         "sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c0f88e01612a0f3e11599e54f6f48bca23d2ec234ba783fb2cd964e2192aba8"
     }
   }
