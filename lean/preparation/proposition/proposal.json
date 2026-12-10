@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, does there exist a family of $n+1$ binary positive operator-valued measures (POVMs) on the single-mode Fock space $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ that remains jointly incompatible after a pure-loss channel of transmissivity $\\tau=1/n$? The channel acts on each effect via its Heisenberg dual $\\mathcal E_\\tau^*$.",
+      "id": "family",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let τ : ℝ := 1 / (n : ℝ)\n    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧\n      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each binary POVM has bounded positive effects $M_{j,0},M_{j,1}$ with $M_{j,0}+M_{j,1}=I$.",
+      "id": "binary-effects",
+      "lean_fragment": "def SingleModePureLoss.IsBinaryPOVM (M : Fin 2 → SingleModePureLoss.Op) : Prop :=\n  (∀ b, (M b).IsPositive) ∧ M 0 + M 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pure-loss channel mixes the input with vacuum on a beam splitter $U_\\tau$ of transmissivity $\\tau$ and traces out the second output mode.\n$$\n\\mathcal E_\\tau(\\rho)=\\operatorname{tr}_2\\!\\left[U_\\tau\\bigl(\\rho\\otimes|0\\rangle\\langle 0|\\bigr)U_\\tau^\\dagger\\right].\n$$",
+      "id": "vacuum-loss",
+      "lean_fragment": "    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The image $N=\\mathcal E_\\tau^*(M)$ of an effect $M$ is characterized by the following identity for every $\\psi\\in\\mathcal H$.\n$$\n\\operatorname{tr}\\!\\left[M\\,\\mathcal E_\\tau(|\\psi\\rangle\\langle\\psi|)\\right]=\\langle\\psi,N\\psi\\rangle.\n$$\nThe trace on the left is the convergent sum of diagonal entries in the Fock basis.",
+      "id": "effect-dual",
+      "lean_fragment": "noncomputable def SingleModePureLoss.IsLossDual\n    (U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K)\n    (M N : SingleModePureLoss.Op) : Prop :=\n  ∀ ψ : SingleModePureLoss.H, HasSum (fun k : ℕ =>\n    ⟪SingleModePureLoss.fock k,\n      (M ∘L SingleModePureLoss.reducedState\n        (U (SingleModePureLoss.tensor ψ (SingleModePureLoss.fock 0))))\n          (SingleModePureLoss.fock k)⟫_ℂ)\n    ⟪ψ, N ψ⟫_ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A parent would consist of bounded positive operators $G_{\\mathbf a}$ indexed by all strings $\\mathbf a\\in\\{0,1\\}^{n+1}$, with normalization and exact marginals given by\n$$\n\\sum_{\\mathbf a}G_{\\mathbf a}=I,\\qquad \\sum_{\\mathbf a:\\,a_j=b}G_{\\mathbf a}=N_{j,b}\\quad\\text{for all }j,b.\n$$",
+      "id": "parent",
+      "lean_fragment": "def SingleModePureLoss.HasParent {m : ℕ}\n    (F : Fin m → Fin 2 → SingleModePureLoss.Op) : Prop :=\n  ∃ G : (Fin m → Fin 2) → SingleModePureLoss.Op,\n    (∀ a, (G a).IsPositive) ∧\n    (∑ a, G a) = 1 ∧\n    ∀ j b,\n      (∑ a ∈ Finset.univ.filter (fun a : Fin m → Fin 2 => a j = b), G a) = F j b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question asks for a family whose effect images exist and admit no parent POVM.",
+      "id": "incompatibility",
+      "lean_fragment": "      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n        (∀ j, SingleModePureLoss.IsBinaryPOVM (M j)) ∧\n        (∃ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          ∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) ∧\n        ∀ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          (∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) →\n            ¬ SingleModePureLoss.HasParent N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83cfff051153623ed6e4055ba78ad0b156f819d9",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full positive-integer existence conjecture with the single-mode Fock space, the vacuum loss channel, and exact parent marginals. The fixed TrureTuring declaration proves the sharp count at this transmissivity together with the paper’s Result 2.",
+      "credit": "Mohammad Mehboudi, Fatemeh Rezaeinia and Saleh Rahimi-Keshari pose the conjecture and propose equally spaced displaced on-off photodetection. Result 3 of arXiv:2411.05920v3 reports numerical support for 2 ≤ n ≤ 13. TrureTuring proves the claim for all n ≥ 1 in D5.S3.Quantum.Measurement.PureLossIncompatibility.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "At transmissivity 1/n, Result 2 gives joint measurability for every family of n measurements. Result 3 asks whether one extra binary setting can retain incompatibility under the same loss.",
+      "statement": "For every integer $n\\ge 1$, does there exist a family of $n+1$ binary positive operator-valued measures (POVMs) on the single-mode Fock space $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ that remains jointly incompatible after a pure-loss channel of transmissivity $\\tau=1/n$? The channel acts on each effect via its Heisenberg dual $\\mathcal E_\\tau^*$.",
+      "title": "Mehboudi–Rezaeinia–Rahimi-Keshari Result 3 conjecture on measurement incompatibility under pure loss"
+    },
+    "zh": {
+      "contribution": "目标对所有正整数陈述存在性猜想，并明确单模 Fock 空间、真空纯损耗和母 POVM 的精确边缘。固定的 TrureTuring 定理结合论文结果 2 给出该透射率下的最少设置数。",
+      "credit": "Mohammad Mehboudi、Fatemeh Rezaeinia 和 Saleh Rahimi-Keshari 提出猜想及等间隔相位的位移开关探测构造。arXiv:2411.05920v3 的结果 3 报告 2 ≤ n ≤ 13 的数值证据。对每个 n ≥ 1 的证明见 TrureTuring 在 127a4c4469f9961df7d842b65d95551a569210a7 的声明 D5.S3.Quantum.Measurement.PureLossIncompatibility.result。",
+      "motivation": "在透射率 1/n 下，论文结果 2 说明任意 n 个测量的像均可联合测量。结果 3 询问增加一个二元测量设置能否在同样的损耗下保留不相容性。",
+      "statement": "对每个整数 $n\\ge 1$，单模 Fock 空间 $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ 上是否存在一族由 $n+1$ 个二元正算子值测度（POVM）组成的测量，使它们经过透射率为 $\\tau=1/n$ 的纯损耗信道后仍然不相容？信道通过海森堡对偶 $\\mathcal E_\\tau^*$ 作用于每个效应。",
+      "title": "Mehboudi、Rezaeinia 与 Rahimi-Keshari 关于纯损耗下测量不相容性的结果 3 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012416-9A55-MehboudiPureLossIncompatibility",
+  "review_scope": {
+    "boundary_cases": "The quantified endpoint n = 1 sets τ = 1 with two settings. All higher n have 0 < τ < 1, while the positive-integer guard determines the domain.",
+    "correspondence": {
+      "conclusion": "For each n there are normalized binary measurements whose dual images at transmissivity 1/n exist and admit no parent with the prescribed marginals.",
+      "correspondence": "Lean uses lp, Fin (n + 1), Fin 2, the Fock-basis diagonal HasSum test, and sums over all outcome assignments and exact component fibers.",
+      "definitions": "Page 1 Eq. (1) defines the exact parent margins. Page 2 gives the vacuum beam-splitter dilation, Eq. (2) fixes attenuation, and Result 2 gives the dual trace identity.",
+      "hypotheses": "The number n is a positive integer. The n+1 input binary POVMs have bounded positive effects with unit total on the full single-mode Fock space.",
+      "reviewer": "site-review-Qk0mMgrEvWPoNltnanwkcCR0LgU1kBF7xl1i3MvHjOQ",
+      "scope": "The target records the existence claim at the stated transmissivity, including the lossless endpoint. Equation (4) supplies a sufficient witness family and the radius may depend on n.",
+      "source_statement": "The question immediately before Result 3 on page 3 of arXiv:2411.05920v3 fixes n+1 settings and transmissivity 1/n, with Eq. (4) giving the proposed binary measurements. Result 3 and the Conclusions explicitly report numerical support for 2 ≤ n ≤ 13 and conjecture the general case."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own beam-splitter action, reduced state, trace identity and parent. The proof candidate uses the fixed TrureTuring result and beam-splitter number-state theorem.",
+    "domains": "The retained and environmental modes are complex Fock spaces. Each measurement and each parent have finite outcome sets with bounded effects acting on the retained mode.",
+    "nonvacuity": "Existence of at least one dual-image family and the incompatibility condition on every such family are explicit. The fixed upstream theorem supplies both obligations.",
+    "preparer": "site-publication-83cfff051153623ed6e4055ba78ad0b156f819d9",
+    "reviewer": "site-review-Qk0mMgrEvWPoNltnanwkcCR0LgU1kBF7xl1i3MvHjOQ",
+    "source_sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a",
+    "target_digest": "6c0f88e01612a0f3e11599e54f6f48bca23d2ec234ba783fb2cd964e2192aba8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Mehboudi",
+      "Fatemeh Rezaeinia",
+      "Saleh Rahimi-Keshari"
+    ],
+    "locator": "arXiv:2411.05920v3, printed and PDF p. 3, Result 3, the preceding existence question, and Eq. (4) for the proposed measurements. Eq. (1) on p. 1 gives the parent condition. Eq. (2) and Result 2 on p. 2 specify the channel and its dual.",
+    "path": "README.md",
+    "prior_credit": "The authors propose equally spaced displaced on-off photodetection and report numerical support for finite ranges. Result 3 explicitly names 2 ≤ n ≤ 13. TrureTuring proves the existence claim for every n ≥ 1 using the proposed family with a radius chosen for each n. The proof is D5.S3.Quantum.Measurement.PureLossIncompatibility.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "83cfff051153623ed6e4055ba78ad0b156f819d9",
+    "sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a"
+  },
+  "source_digest": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a",
+  "sources": {
+    "README.md": {
+      "sha256": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators InnerProductSpace ENNReal NNReal ComplexOrder\nopen Filter Topology\n\nabbrev SingleModePureLoss.H := lp (fun _ : ℕ => ℂ) 2\nabbrev SingleModePureLoss.K := lp (fun _ : ℕ => SingleModePureLoss.H) 2\nabbrev SingleModePureLoss.Op := SingleModePureLoss.H →L[ℂ] SingleModePureLoss.H\n\nnoncomputable def SingleModePureLoss.fock (n : ℕ) : SingleModePureLoss.H :=\n  lp.single 2 n 1\n\nnoncomputable def SingleModePureLoss.tensor (v w : SingleModePureLoss.H) :\n    SingleModePureLoss.K := by\n  exact ⟨fun n => w n • v, by\n    apply memℓp_gen\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two]\n    have hs := lp.hasSum_norm (p := (2 : ℝ≥0∞)) (by norm_num) w\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hs\n    exact (hs.summable.mul_right (‖v‖ ^ 2)).congr (fun n => by rw [norm_smul, mul_pow])⟩\n\nnoncomputable def SingleModePureLoss.fockPair (m k : ℕ) : SingleModePureLoss.K :=\n  SingleModePureLoss.tensor (SingleModePureLoss.fock m) (SingleModePureLoss.fock k)\n\n-- Number-state action of a beam splitter with amplitude parameters t and r.\nnoncomputable def SingleModePureLoss.fockExpansion (t r : ℝ) (m k : ℕ) :\n    SingleModePureLoss.K :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (k + 1),\n    (((m.choose i : ℝ) * (k.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (k - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (k - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (k.factorial : ℝ)) : ℝ) : ℂ) •\n      SingleModePureLoss.fockPair (i + j) (m - i + (k - j))\n\n-- Sum over the number basis of the discarded mode.\nnoncomputable def SingleModePureLoss.reducedState (w : SingleModePureLoss.K) :\n    SingleModePureLoss.Op :=\n  ∑' k : ℕ, InnerProductSpace.rankOne ℂ (w k) (w k)\n\nnoncomputable def SingleModePureLoss.IsLossDual\n    (U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K)\n    (M N : SingleModePureLoss.Op) : Prop :=\n  ∀ ψ : SingleModePureLoss.H, HasSum (fun k : ℕ =>\n    ⟪SingleModePureLoss.fock k,\n      (M ∘L SingleModePureLoss.reducedState\n        (U (SingleModePureLoss.tensor ψ (SingleModePureLoss.fock 0))))\n          (SingleModePureLoss.fock k)⟫_ℂ)\n    ⟪ψ, N ψ⟫_ℂ\n\ndef SingleModePureLoss.IsBinaryPOVM (M : Fin 2 → SingleModePureLoss.Op) : Prop :=\n  (∀ b, (M b).IsPositive) ∧ M 0 + M 1 = 1\n\ndef SingleModePureLoss.HasParent {m : ℕ}\n    (F : Fin m → Fin 2 → SingleModePureLoss.Op) : Prop :=\n  ∃ G : (Fin m → Fin 2) → SingleModePureLoss.Op,\n    (∀ a, (G a).IsPositive) ∧\n    (∑ a, G a) = 1 ∧\n    ∀ j b,\n      (∑ a ∈ Finset.univ.filter (fun a : Fin m → Fin 2 => a j = b), G a) = F j b\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let τ : ℝ := 1 / (n : ℝ)\n    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧\n      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n        (∀ j, SingleModePureLoss.IsBinaryPOVM (M j)) ∧\n        (∃ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          ∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) ∧\n        ∀ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          (∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) →\n            ¬ SingleModePureLoss.HasParent N\n",
+    "state": "preparing",
+    "target_digest": "6c0f88e01612a0f3e11599e54f6f48bca23d2ec234ba783fb2cd964e2192aba8"
+  },
+  "target_id": "proposition"
+}

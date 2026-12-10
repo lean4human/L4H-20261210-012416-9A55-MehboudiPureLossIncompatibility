@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 there are two settings and the channel is lossless. The restriction 1 ≤ n excludes division at n = 0.",
+      "clause": "family",
+      "conclusion": "For each n, the chosen family is jointly incompatible after applying the channel dual to each effect.",
+      "definitions": "Mathlib lp with exponent two and complex scalar coordinates over the natural numbers is the single-mode Fock space. Fin (n + 1) provides exactly the required number of settings.",
+      "dependencies": "The formalization uses Mathlib lp, complex bounded operators and the beam-splitter action prescribed later in the target.",
+      "hypotheses": "The positive integer domain gives transmissivity 1/n in the physical interval (0,1]. The real cast is applied before division.",
+      "nonvacuity": "The claim covers all positive integers. The pinned TrureTuring proof constructs the family in the lossless case n = 1 and for all larger n.",
+      "quantifiers": "For each natural number n satisfying 1 ≤ n, the channel and a family of n+1 binary POVMs are existentially quantified.",
+      "scope_and_credit": "The three paper authors ask the full existence question immediately before Result 3 on page 3. The fixed later TrureTuring declaration establishes it for every n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite outcomes make normalization an operator sum. Zero effects are allowed by the POVM definition.",
+      "clause": "binary-effects",
+      "conclusion": "The selected effects define normalized binary POVMs before applying the channel dual.",
+      "definitions": "Op is the bounded complex-linear operator type on the Fock space. IsPositive is operator positivity, and 1 is its identity operator.",
+      "dependencies": "The formalization uses continuous linear maps, operator positivity and addition on the single-mode Fock space.",
+      "hypotheses": "Each effect is positive and the two effects add to the identity on the same Hilbert space.",
+      "nonvacuity": "For example, the identity and zero form a binary POVM. The nontrivial incompatibility requirement is tested separately on the chosen family.",
+      "quantifiers": "For each setting j, positivity is required at each of the two outcomes, which are the elements of Fin 2.",
+      "scope_and_credit": "The source gives positivity and normalization on page 1. Its two-outcome construction in Eq. (4) uses a coherent-state projection and its complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At τ = 1 the reflected amplitude vanishes. The target only tests τ > 0 because n ranges over positive integers.",
+      "clause": "vacuum-loss",
+      "conclusion": "With the vacuum in the second input, the first output is the attenuated input and the partial trace is taken over the second output.",
+      "definitions": "The two-mode space is an lp sum of copies of the retained mode. The number-basis expansion fixes amplitudes √τ and √(1−τ) for transmission and reflection.",
+      "dependencies": "The target expands the number-state action by finite binomial sums and forms the partial trace by a sum of rank-one operators.",
+      "hypotheses": "A surjective complex linear isometry obeys the displayed number-state action. Dual testing feeds U the input tensored with the vacuum and discards mode two.",
+      "nonvacuity": "The number pairs span a dense subspace. The fixed splitter cited in the solution is the intended witness for the prescribed action.",
+      "quantifiers": "At each transmissivity 1/n an isometric equivalence U acts on every two-mode number basis pair. The second input is vacuum for the state map.",
+      "scope_and_credit": "Page 2 gives the vacuum beam-splitter description and Eq. (2) gives coherent-state attenuation. The target fixes a real convention for that splitter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector satisfies the trace test with zero on both sides, and arbitrary nonzero vectors give the scaled pure-state test.",
+      "clause": "effect-dual",
+      "conclusion": "The scalar trace test characterizes the Heisenberg image of a bounded effect. Polarization determines the bounded operator from its quadratic form.",
+      "definitions": "HasSum asserts convergence of the complex Fock-basis diagonal series. The right-hand inner product is exactly ⟨ψ, Nψ⟩.",
+      "dependencies": "The Lean definition uses the Fock basis, the rank-one partial trace, composition of continuous linear maps and the convergent HasSum predicate.",
+      "hypotheses": "The second input of U is the vacuum. The rank-one sum takes the partial trace over the second output and M acts on the retained mode.",
+      "nonvacuity": "The target requires existence of the dual images. The fixed upstream module constructs them by the Stinespring adjoint and proves satisfaction and uniqueness of the trace relation.",
+      "quantifiers": "For every vector ψ in the single-mode space, the trace test is applied to its rank-one input, with no restriction on normalization or photon number.",
+      "scope_and_credit": "The dual trace identity comes from page 2, Result 2. The pure-vector test specializes it to rank-one inputs, which determine the bounded image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the two settings give four outcome strings, and the same normalization and marginal requirements apply.",
+      "clause": "parent",
+      "conclusion": "The sum over each corresponding fiber is exactly the given image N at that setting and outcome, as required by joint measurability.",
+      "definitions": "Functions Fin m → Fin 2 represent complete outcome strings, and the filtered finite sum keeps exactly the strings with a selected component.",
+      "dependencies": "The target uses bounded operators, finite sums and the decidable equality of Fin 2 to express the fiber condition.",
+      "hypotheses": "Every parent effect is positive, and the total of all effects is the identity on the retained Fock space.",
+      "nonvacuity": "Compatible families such as identical deterministic POVMs do admit a parent. Incompatibility therefore requires a property of the selected effects.",
+      "quantifiers": "The parent ranges over one effect for every assignment from settings to the two outcomes. The marginal equality is required for every setting and outcome.",
+      "scope_and_credit": "Equation (1) on page 1 states the parent condition. The target specializes it to finite binary outcomes and the dual-image family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 1 lossless case is included, and the upper bound 13 in the paper describes the attributed numerical evidence.",
+      "clause": "incompatibility",
+      "conclusion": "The conclusion is the existence of a family whose image has no joint POVM at τ = 1/n, in the positive direction of the conjecture.",
+      "definitions": "IsBinaryPOVM checks the input effects, IsLossDual specifies each image and HasParent is the normalized positive joint measurement with exact margins.",
+      "dependencies": "The target uses all preceding definitions. The fixed upstream result supplies both the existence witnesses and the exclusion of parents.",
+      "hypotheses": "The same splitter and the same input family are used for the existence of N and the assertion about all families satisfying the trace test.",
+      "nonvacuity": "The separate existence conjunct prevents a vacuous implication. Polarization identifies all admissible image families with the physical Heisenberg images.",
+      "quantifiers": "For each eligible n a single family M is chosen. At least one image family exists, and every family satisfying the dual relation is quantified in the incompatibility clause.",
+      "scope_and_credit": "Mehboudi, Rezaeinia and Rahimi-Keshari pose the conjecture and propose the binary family. Result 3 reports numerical support for 2 ≤ n ≤ 13. The pinned TrureTuring declaration proves the existence statement for all n ≥ 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da1bc0dc0175881ab69204b92d52633e0df501fdff97c7728026d88c301e1bd0",
+  "repository": "lean4human/L4H-20261210-012416-9A55-MehboudiPureLossIncompatibility",
+  "reviewer_operation": "site-review-Qk0mMgrEvWPoNltnanwkcCR0LgU1kBF7xl1i3MvHjOQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 3 question and Result 3 ask, for each positive integer n, for n+1 binary measurements on the retained mode whose images at transmissivity 1/n are jointly incompatible. Equation (1) specifies the parent POVM and exact marginals. The page 2 vacuum dilation and Result 2 give the channel and dual trace identity. Equation (4) proposes a witness family. Result 3 reports numerical support for 2 ≤ n ≤ 13 and the pinned TrureTuring declaration proves the general conjecture. The frozen target explicitly requires dual images to exist and rules out a positive normalized parent with the prescribed marginals for every family satisfying the trace identity.",
+  "source_digest": "67f89ab6677ab85bd5199134bf56e6ffe7e1a07a1ea4fce8f5867bc7feebc74a",
+  "target_id": "proposition"
+}
