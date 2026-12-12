@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one the reciprocal equals one and the target asks for two measurements under the identity channel. At zero the hypothesis fails.",
+      "clause": "reciprocal-transmissivity",
+      "conclusion": "For each such integer the target requires the existence of a family with one additional setting and ultimately excludes a joint measurement for its images.",
+      "definitions": "The integer counts the settings made compatible by Result Two. The question adds one setting and takes the reciprocal as a real transmissivity.",
+      "dependencies": "Page three directly poses this reciprocal-transmissivity existence question, and the real reciprocal agrees with the definition in the fixed upstream claim.",
+      "hypotheses": "The lower bound of one makes the denominator positive and places its reciprocal in the closed unit interval.",
+      "nonvacuity": "The domain includes one and every larger natural number, and the family is indexed by a finite set of exactly one more than that number.",
+      "quantifiers": "The universal quantifier binds each positive integer before choosing the beam splitter and the family of measurements.",
+      "scope_and_credit": "The three paper authors pose the all-integer question. Their numerical evidence supports the conjecture, and the later fixed theorem gives a proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed by the POVM definition. The separate no-parent obligation excludes any family whose images are jointly measurable.",
+      "clause": "binary-povms",
+      "conclusion": "The Lean predicate supplies positivity and the exact identity sum claimed for both effects in the manuscript and for the detectors in Equation Four.",
+      "definitions": "The effects are bounded complex-linear operators on square-summable sequences indexed by photon number. Binary normalization is the sum of the two effects equaling the identity.",
+      "dependencies": "Page one gives the general POVM conditions. Page three applies them to the coherent-state projector and its complement in Equation Four.",
+      "hypotheses": "The candidate measurement family is existentially chosen for the given integer, and every element of that family satisfies the binary POVM condition.",
+      "nonvacuity": "The exact two-outcome index has distinct elements and the normalization condition requires genuine normalized operator-valued measures.",
+      "quantifiers": "Each setting has two outcomes. Positivity is required at both outcomes and the target imposes normalization separately at every setting.",
+      "scope_and_credit": "The paper authors give the displaced on-off construction. The target expresses the existence question for binary POVMs and the upstream witnesses realize that construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At unit transmissivity the transmitted amplitude is one and the reflected amplitude is zero, giving the identity on the number-state pairs.",
+      "clause": "vacuum-beam-splitter",
+      "conclusion": "The dense family of number-state pairs fixes the unitary with the stated transmitted and reflected amplitudes. The rank-one sum of the environment slices gives the reduced pure input output.",
+      "definitions": "The two-mode space is represented by square-summable environment coordinates with values in the retained Fock space. The number-state action uses the standard real beam splitter amplitudes.",
+      "dependencies": "Page two gives the vacuum unitary dilation and its coherent-state attenuation. The fixed upstream beam splitter and its number-state theorem supply the corresponding Lean witness.",
+      "hypotheses": "The input in the second mode is the vacuum. The first output is retained and the second is discarded, as specified beside Equation Two.",
+      "nonvacuity": "The fixed beam splitter gives an actual linear isometric equivalence throughout the allowed transmissivity range, and the prescribed dense action fixes its channel.",
+      "quantifiers": "The unitary is chosen for each transmissivity and the prescribed action is required for all pairs of input photon numbers.",
+      "scope_and_credit": "The physical channel is the paper authors’ single-mode loss model. The number-state expansion and environment slices implement that model in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector gives zero on both sides. The condition covers all vectors, so it also includes superpositions of number states and determines off-diagonal entries.",
+      "clause": "heisenberg-dual",
+      "conclusion": "The quadratic form characterizes the Heisenberg image by complex polarization. This is the direction from an output effect to the corresponding input effect.",
+      "definitions": "The partial trace is a sum of rank-one terms over environment slices. HasSum on the Fock diagonal expresses the trace of the effect composed with the reduced output.",
+      "dependencies": "The trace pairing appears in Result Two on page two. Upstream IsLossDual uses the same vacuum input, environment partial trace and Fock diagonal as the frozen definition.",
+      "hypotheses": "The trace is paired with the output state after vacuum attenuation. The operators on both sides are bounded and the right-hand side uses the input vector.",
+      "nonvacuity": "The target separately requires existence of a whole image family. The fixed upstream declaration supplies that family and verifies convergence in the trace relation.",
+      "quantifiers": "The trace identity holds for every vector in the Fock space, and the target requires such an image for every outcome of every selected measurement.",
+      "scope_and_credit": "The paper authors specify the dual by trace pairing. The fixed Lean development establishes existence and uniqueness for the operator representation used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two settings the parent has four outcome strings. For any allowed setting count the filter for a given outcome leaves all choices at the other settings.",
+      "clause": "exact-parent-marginals",
+      "conclusion": "The Lean predicate is exactly the existence of a normalized parent with those marginals, in the same direction as the joint-measurability criterion.",
+      "definitions": "The joint outcome domain is the finite function type from settings to binary outcomes. The filtered sum fixes the indicated setting to the indicated outcome.",
+      "dependencies": "Equation One on page one sums over every other outcome to obtain the given marginal. The frozen finite binary formula is that criterion on the outcome strings.",
+      "hypotheses": "The parent effects must be bounded and positive and sum to the identity. The marginal equalities are imposed against the family of dual images.",
+      "nonvacuity": "Requiring the full identity sum and the exact filtered sums expresses simultaneous measurement of the family, with no approximate marginals or dropped outcomes.",
+      "quantifiers": "A candidate parent assigns one effect to every full binary outcome string, with an exact marginal equation for each setting and outcome.",
+      "scope_and_credit": "The original compatibility definition is from the paper. The formal parent representation uses precisely the binary product of outcomes appearing in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image and no-parent obligations also apply at unit transmissivity, where the image operators are the original effects.",
+      "clause": "image-existence-and-incompatibility",
+      "conclusion": "The target states existence of measurements that remain jointly incompatible after loss by denying the existence of a parent of their effect images.",
+      "definitions": "The target applies the no-parent predicate to the Heisenberg images on the input Fock space. A parent would supply the exact marginals of those images.",
+      "dependencies": "Result Three asks for such a family on page three. The upstream claim and theorem have both the same existential image condition and the same universal exclusion.",
+      "hypotheses": "The image relation holds pointwise for every setting and outcome, using the same physical channel and the same original measurements.",
+      "nonvacuity": "The conjunction of image existence and universal exclusion of a parent prevents incompatibility from being asserted for an empty class of potential image families.",
+      "quantifiers": "For a single selected family at each integer there exists a dual-image family, and every family satisfying that same dual relation has no parent.",
+      "scope_and_credit": "The original existence conjecture belongs to Mehboudi, Rezaeinia and Rahimi-Keshari. The fixed Trureturing theorem establishes it in the affirmative.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36ff806c5db5430a819522536d59b72da803159d39f83cb35bdf6bb03fac1d4e",
+  "repository": "lean4human/L4H-20261210-012416-9A55-MehboudiPureLossIncompatibility",
+  "reviewer_operation": "site-review-UpvLmXkbVIpreeYfPJ-Q9MFoyTxm18-MA3Xz9PKQ_Ms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the paper’s preceding question and Result Three on page three against the bilingual frozen question, the measurement definition and exact marginal condition on page one, and the vacuum attenuator and trace pairing on page two. The clauses cover the positive integer and reciprocal transmissivity, the binary family, the prescribed channel, the existence of effect images and absence of a parent with exact marginals. The paper’s numerical bounds describe evidence for the all-integer conjecture. The registered upstream theorem covers the entire frozen proposition.",
+  "source_digest": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411",
+  "target_id": "proposition"
+}

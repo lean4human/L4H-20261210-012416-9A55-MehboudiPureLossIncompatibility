@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, does there exist a family of $n+1$ binary positive operator-valued measures (POVMs) on the single-mode Fock space $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ that remains jointly incompatible after a pure-loss channel of transmissivity $\\tau=1/n$? The channel acts on each effect via its Heisenberg dual $\\mathcal E_\\tau^*$.",
+      "id": "reciprocal-transmissivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let τ : ℝ := 1 / (n : ℝ)\n    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧\n      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each binary POVM has bounded positive effects $M_{j,0},M_{j,1}$ with $M_{j,0}+M_{j,1}=I$. The pure-loss channel mixes the input with vacuum on a beam splitter $U_\\tau$ of transmissivity $\\tau$ and traces out the second output mode.",
+      "id": "binary-povms",
+      "lean_fragment": "def SingleModePureLoss.IsBinaryPOVM (M : Fin 2 → SingleModePureLoss.Op) : Prop :=\n  (∀ b, (M b).IsPositive) ∧ M 0 + M 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each binary POVM has bounded positive effects $M_{j,0},M_{j,1}$ with $M_{j,0}+M_{j,1}=I$. The pure-loss channel mixes the input with vacuum on a beam splitter $U_\\tau$ of transmissivity $\\tau$ and traces out the second output mode.\n$$\n\\mathcal E_\\tau(\\rho)=\\operatorname{tr}_2\\!\\left[U_\\tau\\bigl(\\rho\\otimes|0\\rangle\\langle 0|\\bigr)U_\\tau^\\dagger\\right].\n$$",
+      "id": "vacuum-beam-splitter",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let τ : ℝ := 1 / (n : ℝ)\n    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The image $N=\\mathcal E_\\tau^*(M)$ of an effect $M$ is characterized by the following identity for every $\\psi\\in\\mathcal H$.\n$$\n\\operatorname{tr}\\!\\left[M\\,\\mathcal E_\\tau(|\\psi\\rangle\\langle\\psi|)\\right]=\\langle\\psi,N\\psi\\rangle.\n$$\nThe trace on the left is the convergent sum of diagonal entries in the Fock basis. The question asks for a family whose effect images exist and admit no parent POVM. A parent would consist of bounded positive operators $G_{\\mathbf a}$ indexed by all strings $\\mathbf a\\in\\{0,1\\}^{n+1}$, with normalization and exact marginals given by",
+      "id": "heisenberg-dual",
+      "lean_fragment": "noncomputable def SingleModePureLoss.IsLossDual\n    (U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K)\n    (M N : SingleModePureLoss.Op) : Prop :=\n  ∀ ψ : SingleModePureLoss.H, HasSum (fun k : ℕ =>\n    ⟪SingleModePureLoss.fock k,\n      (M ∘L SingleModePureLoss.reducedState\n        (U (SingleModePureLoss.tensor ψ (SingleModePureLoss.fock 0))))\n          (SingleModePureLoss.fock k)⟫_ℂ)\n    ⟪ψ, N ψ⟫_ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace on the left is the convergent sum of diagonal entries in the Fock basis. The question asks for a family whose effect images exist and admit no parent POVM. A parent would consist of bounded positive operators $G_{\\mathbf a}$ indexed by all strings $\\mathbf a\\in\\{0,1\\}^{n+1}$, with normalization and exact marginals given by\n$$\n\\sum_{\\mathbf a}G_{\\mathbf a}=I,\\qquad \\sum_{\\mathbf a:\\,a_j=b}G_{\\mathbf a}=N_{j,b}\\quad\\text{for all }j,b.\n$$",
+      "id": "exact-parent-marginals",
+      "lean_fragment": "def SingleModePureLoss.HasParent {m : ℕ}\n    (F : Fin m → Fin 2 → SingleModePureLoss.Op) : Prop :=\n  ∃ G : (Fin m → Fin 2) → SingleModePureLoss.Op,\n    (∀ a, (G a).IsPositive) ∧\n    (∑ a, G a) = 1 ∧\n    ∀ j b,\n      (∑ a ∈ Finset.univ.filter (fun a : Fin m → Fin 2 => a j = b), G a) = F j b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace on the left is the convergent sum of diagonal entries in the Fock basis. The question asks for a family whose effect images exist and admit no parent POVM. A parent would consist of bounded positive operators $G_{\\mathbf a}$ indexed by all strings $\\mathbf a\\in\\{0,1\\}^{n+1}$, with normalization and exact marginals given by",
+      "id": "image-existence-and-incompatibility",
+      "lean_fragment": "      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n        (∀ j, SingleModePureLoss.IsBinaryPOVM (M j)) ∧\n        (∃ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          ∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) ∧\n        ∀ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          (∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) →\n            ¬ SingleModePureLoss.HasParent N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a843c15a8b269535763380a673cfb375f2107d3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses this existence question using the vacuum beam splitter and its action on the Fock basis, the Heisenberg dual defined by the trace pairing, and a parent measurement with exact marginals. It requires existence of the dual images and excludes a parent for them.",
+      "credit": "Mohammad Mehboudi, Fatemeh Rezaeinia and Saleh Rahimi-Keshari posed the conjecture and proposed equally spaced displaced on-off detectors. Result Three reports numerical evidence from two through thirteen. The fixed Trureturing theorem later proved the claim for every positive integer.",
+      "motivation": "At a transmissivity equal to the reciprocal of a positive integer, any family of that many measurements becomes jointly measurable. The question asks whether one additional binary measurement can preserve incompatibility and therefore make the bound sharp.",
+      "statement": "For every integer $n\\ge 1$, does there exist a family of $n+1$ binary positive operator-valued measures (POVMs) on the single-mode Fock space $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ that remains jointly incompatible after a pure-loss channel of transmissivity $\\tau=1/n$? The channel acts on each effect via its Heisenberg dual $\\mathcal E_\\tau^*$.",
+      "title": "Mehboudi–Rezaeinia–Rahimi-Keshari Result 3 conjecture on measurement incompatibility under pure loss"
+    },
+    "zh": {
+      "contribution": "冻结命题用真空分束器在 Fock 基上的作用确定信道，用迹配对刻画海森堡对偶，并用精确边缘定义母测量。它要求所选测量族的各效应都有对偶像，且这些像没有母测量。",
+      "credit": "Mohammad Mehboudi、Fatemeh Rezaeinia 与 Saleh Rahimi-Keshari 提出了猜想和相位等距的位移开关测量。论文结果三报告了从二到十三的数值证据。Trureturing 的固定定理后来证明了所有正整数的情形。",
+      "motivation": "透射率等于某个正整数的倒数时，任取与该整数一样多的测量，经纯损耗信道作用后都可以联合测量。原题询问多用一个二元测量能否保留不相容性，从而确定这个界能否达到。",
+      "statement": "对每个整数 $n\\ge 1$，单模 Fock 空间 $\\mathcal H=\\ell^2(\\mathbb N;\\mathbb C)$ 上是否存在一族由 $n+1$ 个二元正算子值测度（POVM）组成的测量，使它们经过透射率为 $\\tau=1/n$ 的纯损耗信道后仍然不相容？信道通过海森堡对偶 $\\mathcal E_\\tau^*$ 作用于每个效应。",
+      "title": "Mehboudi、Rezaeinia 与 Rahimi-Keshari 关于纯损耗下测量不相容性的结果 3 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012416-9A55-MehboudiPureLossIncompatibility",
+  "review_scope": {
+    "boundary_cases": "The parameter one gives unit transmissivity and two settings, a lossless endpoint already covered by the paper’s distinct-detector argument. The lower bound keeps the reciprocal defined and positive.",
+    "correspondence": {
+      "conclusion": "The selected family has one additional setting, all its effects have dual images, and every such image family fails the parent condition.",
+      "correspondence": "The frozen Lean definitions model the complex Fock space, prescribe the physical beam splitter on every number-state pair, and use the Fock diagonal sum and binary outcome strings for the trace and parent conditions.",
+      "definitions": "Equation One defines joint measurability through a normalized parent with exact marginals. Equation Two and its adjoining text specify vacuum pure loss, and Result Two gives the trace-pairing definition of its dual.",
+      "hypotheses": "The parameter is a natural number at least one. The channel is the single-mode vacuum attenuator at its real reciprocal, and the selected measurements have two positive effects summing to identity.",
+      "reviewer": "site-review-UpvLmXkbVIpreeYfPJ-Q9MFoyTxm18-MA3Xz9PKQ_Ms",
+      "scope": "The formal statement captures the existential question at reciprocal transmissivity. The detectors from Equation Four furnish binary witnesses with the radius allowed to depend on the integer.",
+      "source_statement": "The question immediately preceding Result Three on page three asks whether a family with one more setting can stay incompatible at reciprocal transmissivity for each positive integer."
+    },
+    "dependencies": "The source definitions are on pages one and two. The frozen target imports Mathlib. The registered Trureturing result supplies the solution and the fixed beam splitter theorem supplies its prescribed unitary action.",
+    "domains": "The retained and discarded modes are complex Fock spaces. Effects are bounded complex-linear operators and the parent domain contains every string of binary outcomes.",
+    "nonvacuity": "The fixed number-state action admits a beam splitter throughout the allowed range. The explicit existence of dual images ensures the final no-parent implication concerns an actual family.",
+    "preparer": "site-publication-3a843c15a8b269535763380a673cfb375f2107d3",
+    "reviewer": "site-review-UpvLmXkbVIpreeYfPJ-Q9MFoyTxm18-MA3Xz9PKQ_Ms",
+    "source_sha256": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411",
+    "target_digest": "1941d58728a089bc751f3481f81813c2a7fa942548f329c302000d822a3a7e2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Mehboudi",
+      "Fatemeh Rezaeinia",
+      "Saleh Rahimi-Keshari"
+    ],
+    "locator": "In the third arXiv version, see printed and PDF page three for Result Three, the preceding existence question, and the measurements in Equation Four and Figure Two. Equation One on page one gives the parent condition. The vacuum beam splitter description adjoining Equation Two and the trace pairing in Result Two on page two specify the channel and its dual.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Mehboudi, Fatemeh Rezaeinia and Saleh Rahimi-Keshari proposed the conjecture and the equally spaced displaced on-off measurements. Result Three reports numerical evidence for integers from two through thirteen. Trureturing later proved the existence claim for every positive integer using the proposed family with a displacement radius chosen for each integer.",
+    "revision": "3a843c15a8b269535763380a673cfb375f2107d3",
+    "sha256": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411"
+  },
+  "source_digest": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411",
+  "sources": {
+    "README.md": {
+      "sha256": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators InnerProductSpace ENNReal NNReal ComplexOrder\nopen Filter Topology\n\nnoncomputable abbrev SingleModePureLoss.H := lp (fun _ : ℕ => ℂ) 2\nnoncomputable abbrev SingleModePureLoss.K := lp (fun _ : ℕ => SingleModePureLoss.H) 2\nabbrev SingleModePureLoss.Op := SingleModePureLoss.H →L[ℂ] SingleModePureLoss.H\n\nnoncomputable def SingleModePureLoss.fock (n : ℕ) : SingleModePureLoss.H :=\n  lp.single 2 n 1\n\nnoncomputable def SingleModePureLoss.tensor (v w : SingleModePureLoss.H) :\n    SingleModePureLoss.K := by\n  exact ⟨fun n => w n • v, by\n    apply memℓp_gen\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two]\n    have hs := lp.hasSum_norm (p := (2 : ℝ≥0∞)) (by norm_num) w\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hs\n    exact (hs.summable.mul_right (‖v‖ ^ 2)).congr (fun n => by rw [norm_smul, mul_pow])⟩\n\nnoncomputable def SingleModePureLoss.fockPair (m k : ℕ) : SingleModePureLoss.K :=\n  SingleModePureLoss.tensor (SingleModePureLoss.fock m) (SingleModePureLoss.fock k)\n\n-- Number-state action of a beam splitter with amplitude parameters t and r.\nnoncomputable def SingleModePureLoss.fockExpansion (t r : ℝ) (m k : ℕ) :\n    SingleModePureLoss.K :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (k + 1),\n    (((m.choose i : ℝ) * (k.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (k - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (k - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (k.factorial : ℝ)) : ℝ) : ℂ) •\n      SingleModePureLoss.fockPair (i + j) (m - i + (k - j))\n\n-- Sum over the number basis of the discarded mode.\nnoncomputable def SingleModePureLoss.reducedState (w : SingleModePureLoss.K) :\n    SingleModePureLoss.Op :=\n  ∑' k : ℕ, InnerProductSpace.rankOne ℂ (w k) (w k)\n\nnoncomputable def SingleModePureLoss.IsLossDual\n    (U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K)\n    (M N : SingleModePureLoss.Op) : Prop :=\n  ∀ ψ : SingleModePureLoss.H, HasSum (fun k : ℕ =>\n    ⟪SingleModePureLoss.fock k,\n      (M ∘L SingleModePureLoss.reducedState\n        (U (SingleModePureLoss.tensor ψ (SingleModePureLoss.fock 0))))\n          (SingleModePureLoss.fock k)⟫_ℂ)\n    ⟪ψ, N ψ⟫_ℂ\n\ndef SingleModePureLoss.IsBinaryPOVM (M : Fin 2 → SingleModePureLoss.Op) : Prop :=\n  (∀ b, (M b).IsPositive) ∧ M 0 + M 1 = 1\n\ndef SingleModePureLoss.HasParent {m : ℕ}\n    (F : Fin m → Fin 2 → SingleModePureLoss.Op) : Prop :=\n  ∃ G : (Fin m → Fin 2) → SingleModePureLoss.Op,\n    (∀ a, (G a).IsPositive) ∧\n    (∑ a, G a) = 1 ∧\n    ∀ j b,\n      (∑ a ∈ Finset.univ.filter (fun a : Fin m → Fin 2 => a j = b), G a) = F j b\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let τ : ℝ := 1 / (n : ℝ)\n    ∃ U : SingleModePureLoss.K ≃ₗᵢ[ℂ] SingleModePureLoss.K,\n      (∀ m k : ℕ, U (SingleModePureLoss.fockPair m k) =\n        SingleModePureLoss.fockExpansion (Real.sqrt τ) (Real.sqrt (1 - τ)) m k) ∧\n      ∃ M : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n        (∀ j, SingleModePureLoss.IsBinaryPOVM (M j)) ∧\n        (∃ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          ∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) ∧\n        ∀ N : Fin (n + 1) → Fin 2 → SingleModePureLoss.Op,\n          (∀ j b, SingleModePureLoss.IsLossDual U (M j b) (N j b)) →\n            ¬ SingleModePureLoss.HasParent N\n",
+    "state": "preparing",
+    "target_digest": "1941d58728a089bc751f3481f81813c2a7fa942548f329c302000d822a3a7e2d"
+  },
+  "target_id": "proposition"
+}

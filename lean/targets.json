@@ -24,6 +24,30 @@
           "value": "当透射率等于一个正整数的倒数时，结果二表明，测量数等于该整数的任何测量族经信道作用后都可以联合测量。结果三猜想，多用一个二元测量就能保留不相容性，并报告了从二到十三的数值证据。Trureturing 随后的证明证实了这一猜想，从而确定了在该透射率下保留不相容性所需的最少测量数。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter one gives unit transmissivity and two settings, a lossless endpoint already covered by the paper’s distinct-detector argument. The lower bound keeps the reciprocal defined and positive.",
+        "correspondence": {
+          "conclusion": "The selected family has one additional setting, all its effects have dual images, and every such image family fails the parent condition.",
+          "correspondence": "The frozen Lean definitions model the complex Fock space, prescribe the physical beam splitter on every number-state pair, and use the Fock diagonal sum and binary outcome strings for the trace and parent conditions.",
+          "definitions": "Equation One defines joint measurability through a normalized parent with exact marginals. Equation Two and its adjoining text specify vacuum pure loss, and Result Two gives the trace-pairing definition of its dual.",
+          "hypotheses": "The parameter is a natural number at least one. The channel is the single-mode vacuum attenuator at its real reciprocal, and the selected measurements have two positive effects summing to identity.",
+          "reviewer": "site-review-UpvLmXkbVIpreeYfPJ-Q9MFoyTxm18-MA3Xz9PKQ_Ms",
+          "scope": "The formal statement captures the existential question at reciprocal transmissivity. The detectors from Equation Four furnish binary witnesses with the radius allowed to depend on the integer.",
+          "source_statement": "The question immediately preceding Result Three on page three asks whether a family with one more setting can stay incompatible at reciprocal transmissivity for each positive integer."
+        },
+        "dependencies": "The source definitions are on pages one and two. The frozen target imports Mathlib. The registered Trureturing result supplies the solution and the fixed beam splitter theorem supplies its prescribed unitary action.",
+        "domains": "The retained and discarded modes are complex Fock spaces. Effects are bounded complex-linear operators and the parent domain contains every string of binary outcomes.",
+        "evidence": {
+          "audit_sha256": "16926d75a0db543bb251fdef2698a269b0780031aa568f6ee48068736f545791",
+          "owner_pull_request": 2,
+          "proposal_sha256": "36ff806c5db5430a819522536d59b72da803159d39f83cb35bdf6bb03fac1d4e"
+        },
+        "nonvacuity": "The fixed number-state action admits a beam splitter throughout the allowed range. The explicit existence of dual images ensures the final no-parent implication concerns an actual family.",
+        "preparer": "site-publication-3a843c15a8b269535763380a673cfb375f2107d3",
+        "reviewer": "site-review-UpvLmXkbVIpreeYfPJ-Q9MFoyTxm18-MA3Xz9PKQ_Ms",
+        "source_sha256": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411",
+        "target_digest": "1941d58728a089bc751f3481f81813c2a7fa942548f329c302000d822a3a7e2d"
+      },
       "source": {
         "authors": [
           "Mohammad Mehboudi",
@@ -36,7 +60,7 @@
         "revision": "3a843c15a8b269535763380a673cfb375f2107d3",
         "sha256": "26c3f20a9ec88eb70d1827880fcd62f131b84ba5f3cc7235d386a9757942d411"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1941d58728a089bc751f3481f81813c2a7fa942548f329c302000d822a3a7e2d"
     }
   }
