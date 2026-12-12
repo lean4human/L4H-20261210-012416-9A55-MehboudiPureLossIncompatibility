@@ -27,11 +27,11 @@ $$
 
 Authors: Mohammad Mehboudi, Fatemeh Rezaeinia, Saleh Rahimi-Keshari
 
-Location: arXiv:2411.05920v3, printed and PDF p. 3, Result 3, the preceding existence question, and Eq. (4) for the proposed measurements. Eq. (1) on p. 1 gives the parent condition. Eq. (2) and Result 2 on p. 2 specify the channel and its dual.
+Location: In the third arXiv version, see printed and PDF page three for Result Three, the preceding existence question, and the measurements in Equation Four and Figure Two. Equation One on page one gives the parent condition. The vacuum beam splitter description adjoining Equation Two and the trace pairing in Result Two on page two specify the channel and its dual.
 
-The authors propose equally spaced displaced on-off photodetection and report numerical support for finite ranges. Result 3 explicitly names 2 ≤ n ≤ 13. TrureTuring proves the existence claim for every n ≥ 1 using the proposed family with a radius chosen for each n. The proof is D5.S3.Quantum.Measurement.PureLossIncompatibility.result at 127a4c4469f9961df7d842b65d95551a569210a7.
+Mohammad Mehboudi, Fatemeh Rezaeinia and Saleh Rahimi-Keshari proposed the conjecture and the equally spaced displaced on-off measurements. Result Three reports numerical evidence for integers from two through thirteen. Trureturing later proved the existence claim for every positive integer using the proposed family with a displacement radius chosen for each integer.
 
-Previous manuscript commit: `83cfff051153623ed6e4055ba78ad0b156f819d9`
+Previous manuscript commit: `41d809838a62e07ef154f871733a238cad2fe301`
 
 ## 中文题面
 
@@ -39,11 +39,11 @@ Previous manuscript commit: `83cfff051153623ed6e4055ba78ad0b156f819d9`
 
 ## Mathematical value
 
-At transmissivity $1/n$, Result 2 shows that any $n$ measurements become compatible. Result 3 conjectures that $n+1$ binary measurements can retain incompatibility for every $n\ge 1$ and reports numerical support for $2\le n\le 13$. The fixed TrureTuring proof establishes the conjecture, making the count sharp.
+At a transmissivity equal to the reciprocal of a positive integer, Result Two shows that any family of that many measurements becomes jointly measurable. Result Three conjectures that a family with one additional binary measurement can remain incompatible and reports numerical evidence for integers from two through thirteen. Trureturing’s later proof establishes the conjecture and thus the smallest possible size of an incompatible family at that transmissivity.
 
 ## 中文价值说明
 
-在透射率 $1/n$ 下，论文结果 2 说明任意 $n$ 个测量都变得相容。结果 3 猜想对每个 $n\ge 1$ 都有 $n+1$ 个二元测量保持不相容，并报告了 $2\le n\le 13$ 的数值证据。固定的 TrureTuring 证明证实了该猜想，从而确定这一透射率下所需的最少测量数。
+当透射率等于一个正整数的倒数时，结果二表明，测量数等于该整数的任何测量族经信道作用后都可以联合测量。结果三猜想，多用一个二元测量就能保留不相容性，并报告了从二到十三的数值证据。Trureturing 随后的证明证实了这一猜想，从而确定了在该透射率下保留不相容性所需的最少测量数。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
